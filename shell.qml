@@ -7,6 +7,7 @@
 import QtQuick
 import Quickshell
 import Caelestia.Config
+import Caelestia.Plugins
 import qs.services
 import qs.modules.areapicker
 import qs.modules.background
@@ -56,4 +57,15 @@ ShellRoot {
     GameMode {}
     IdleInhibit {}
     IdleMonitors {}
+
+    // Plugin "custom" entry points: loaded once for the whole shell, e.g. background services
+    Instantiator {
+        model: Plugins.entryPoints(EntryPointType.Custom)
+
+        EntryPointLoader {
+            required property var modelData
+
+            entryPoint: modelData
+        }
+    }
 }
