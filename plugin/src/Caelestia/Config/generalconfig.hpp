@@ -71,6 +71,15 @@ class GeneralBatteryWarnLevel : public settings::ObjectNode {
 };
 CONFIG_LIST_TYPE(GeneralBatteryWarnLevel, GeneralBatteryWarnList)
 
+class GeneralBatteryBorderWarning : public settings::ObjectNode {
+    CONFIG_NODE(GeneralBatteryBorderWarning, settings::ObjectNode)
+
+    CONFIG_PROPERTY(bool, enabled, false)
+    CONFIG_PROPERTY(int, level, 10)
+    CONFIG_PROPERTY(bool, showWhileCharging, true)
+    CONFIG_PROPERTY(qreal, chargingOpacity, 0.35)
+};
+
 class GeneralBattery : public settings::ObjectNode {
     CONFIG_NODE(GeneralBattery, settings::ObjectNode)
 
@@ -97,6 +106,7 @@ class GeneralBattery : public settings::ObjectNode {
             }),
         }))
     CONFIG_PROPERTY(int, criticalLevel, 3)
+    CONFIG_SUBOBJECT(GeneralBatteryBorderWarning, borderWarning)
 };
 
 class GeneralConfig : public settings::ObjectNode {

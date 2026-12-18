@@ -302,6 +302,16 @@ StyledWindow {
         }
     }
 
+    BatteryBorderWarning {
+        anchors.fill: parent
+        anchors.leftMargin: bar.implicitWidth
+        anchors.rightMargin: root.borderThickness
+        anchors.topMargin: root.borderThickness
+        anchors.bottomMargin: root.borderThickness
+        radius: Config.border.rounding * root.roundingScale
+        fullscreen: root.hasFullscreen
+    }
+
     Loader {
         anchors.fill: parent
         asynchronous: true

@@ -471,7 +471,13 @@ For example, to automatically hide the bar on the monitor named `DP-1`:
                     "critical": true
                 }
             ],
-            "criticalLevel": 3
+            "criticalLevel": 3,
+            "borderWarning": {
+                "enabled": false,
+                "level": 10,
+                "showWhileCharging": true,
+                "chargingOpacity": 0.35
+            }
         }
     },
     "background": {
